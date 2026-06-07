@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guide interactif de révision du brevet 3e par matière avec exercices corrigés et sujets possibles.">
+  <meta name="theme-color" content="#020617">
+  <title>Guide Brevet 3e - Révisions par matière</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #020617;
+      color: #e2e8f0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 1px 1px, rgba(103, 232, 249, 0.2) 1px, transparent 0);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.32));
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -4;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(34, 211, 238, 0.18), transparent 30%),
+        radial-gradient(circle at 82% 8%, rgba(168, 85, 247, 0.2), transparent 30%),
+        radial-gradient(circle at 70% 78%, rgba(244, 114, 182, 0.15), transparent 28%);
+      filter: blur(8px);
+    }
+
+    .aurora {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora::before,
+    .aurora::after {
+      content: "";
+      position: absolute;
+      width: 42rem;
+      height: 42rem;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.42;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .aurora::before {
+      top: 6%;
+      left: -14rem;
+      background: rgba(34, 211, 238, 0.42);
+    }
+
+    .aurora::after {
+      right: -12rem;
+      bottom: 0;
+      background: rgba(236, 72, 153, 0.34);
+      animation-delay: -5s;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(0, 0, 0) scale(0.96);
+      }
+      to {
+        transform: translate3d(6rem, -3rem, 0) scale(1.08);
+      }
+    }
+
+    @keyframes gradient-flow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .gradient-title {
+      background-size: 220% 220%;
+      animation: gradient-flow 8s ease infinite;
+    }
+
+    .glass-card {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.5));
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+      transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease, background 260ms ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(34, 211, 238, 0.58);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.68));
+      box-shadow: 0 28px 90px rgba(34, 211, 238, 0.13), 0 18px 60px rgba(168, 85, 247, 0.1);
+    }
+
+    .mini-card {
+      transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 114, 182, 0.55);
+      background-color: rgba(15, 23, 42, 0.76);
+    }
+
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .chevron {
+      transition: transform 220ms ease;
+    }
+
+    details[open] > summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .active-link {
+      color: #ffffff;
+      border-color: rgba(34, 211, 238, 0.48) !important;
+      background: rgba(15, 23, 42, 0.86);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.12);
+    }
+
+    #retourHaut {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.96);
+      transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
+    }
+
+    #retourHaut.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <button id="retourHaut" type="button"></button>
+
+  <script>
+    const site = {
+      titre: "Brevet 3e",
+      accroche: "Guide de révision par matière",
+      description: "Un parcours clair pour réviser l'examen, s'entrainer avec des exercices corrigés et anticiper les sujets possibles.",
+      appelPrincipal: "Commencer par la méthode",
+      appelSecondaire: "Choisir une matière",
+      pied: "Guide autonome en un seul fichier HTML, prêt pour GitHub Pages. Vérifie toujours les consignes de ton professeur et les sujets officiels de ton académie."
+    };
+
+    const methode = [
+      {
+        titre: "Construire un planning réaliste",
+        resume: "Quatre semaines bien utilisées valent mieux qu'une longue liste impossible.",
+        points: [
+          "Répartis les matières sur la semaine : français et maths plusieurs fois, histoire-géo-EMC et sciences en blocs courts.",
+          "Prévois des séances de 35 à 45 minutes avec une seule compétence à travailler à la fois.",
+          "Garde une marge de rattrapage chaque week-end pour reprendre les notions encore fragiles."
+        ]
+      },
+      {
+        titre: "Travailler en mode brevet",
+        resume: "Réviser, c'est bien. S'entrainer dans les conditions de l'épreuve, c'est mieux.",
+        points: [
+          "Lis la consigne avant le document, puis souligne les verbes d'action : expliquer, justifier, calculer, montrer.",
+          "Chronomètre une partie d'épreuve pour apprendre à finir sans bâcler la rédaction.",
+          "Corrige en couleur : une couleur pour les connaissances, une pour la méthode, une pour les erreurs d'inattention."
+        ]
+      },
+      {
+        titre: "Transformer les erreurs en progrès",
+        resume: "Chaque correction doit produire une action concrète pour la séance suivante.",
+        points: [
+          "Note l'erreur dans un carnet : formule oubliée, date confondue, accord manqué, justification trop courte.",
+          "Refais le même type d'exercice 48 heures plus tard sans regarder la correction.",
+          "Avant l'épreuve, relis seulement les fiches courtes et les erreurs fréquentes."
+        ]
+      }
+    ];
+
+    const matieres = [
+      {
+        id: "francais",
+        nom: "Français",
+        etiquette: "Analyse, langue, rédaction",
+        gradient: "from-cyan-300 via-sky-400 to-violet-400",
+        description: "Réussir le français demande de lire précisément, de justifier avec le texte et d'écrire une réponse organisée.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Compréhension et compétences d'interprétation à partir d'un texte et parfois d'une image.",
+              "Grammaire, réécriture, dictée et questions de langue.",
+              "Rédaction : sujet d'imagination ou sujet de réflexion, avec plan et expression soignée."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Relis le texte deux fois : une fois pour comprendre, une fois pour repérer les preuves.",
+              "Dans chaque réponse, cite un mot ou une expression du texte et explique son effet.",
+              "Pour la rédaction, prépare un mini-plan avant d'écrire : situation, progression, conclusion."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Classes et fonctions grammaticales, valeurs des temps, discours direct et indirect.",
+              "Accords dans le groupe nominal, sujet-verbe, participe passé avec être et avoir.",
+              "Figures de style : comparaison, métaphore, personnification, antithèse, hyperbole."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Accord du participe passé",
+            niveau: "Classique",
+            enonce: "Réécris au pluriel : « La lettre que j'ai reçue a surpris mes amis. »",
+            correction: [
+              "Réponse : « Les lettres que j'ai reçues ont surpris mes amis. »",
+              "Le participe passé « reçues » s'accorde avec le COD « que », placé avant le verbe et qui reprend « lettres »."
+            ]
+          },
+          {
+            titre: "Valeur des temps",
+            niveau: "Méthode",
+            enonce: "Dans la phrase « Il marchait depuis longtemps quand soudain il aperçut la maison », indique la valeur de l'imparfait et celle du passé simple.",
+            correction: [
+              "« Marchait » est à l'imparfait : il exprime une action de second plan, en cours dans le passé.",
+              "« Aperçut » est au passé simple : il exprime une action brève qui fait avancer le récit."
+            ]
+          },
+          {
+            titre: "Sujet de réflexion",
+            niveau: "Rédaction",
+            enonce: "Prépare un plan pour répondre à la question : « Les récits autobiographiques aident-ils à mieux comprendre les autres ? »",
+            correction: [
+              "Introduction : définir autobiographie et annoncer une réponse nuancée.",
+              "Partie 1 : oui, car le lecteur découvre une époque, une sensibilité, des émotions vécues.",
+              "Partie 2 : mais il faut garder un regard critique, car le souvenir peut être incomplet ou reconstruit.",
+              "Conclusion : l'autobiographie ouvre aux autres si le lecteur relie témoignage et analyse."
+            ]
+          }
+        ],
+        sujets: [
+          "Autobiographie et récit d'enfance",
+          "Poésie engagée et dénonciation",
+          "Théâtre : conflit, dialogue, mise en scène",
+          "Récit de guerre ou de résistance",
+          "Roman d'apprentissage et construction de soi",
+          "Argumentation autour du progrès, de la liberté ou de la différence"
+        ]
+      },
+      {
+        id: "mathematiques",
+        nom: "Mathématiques",
+        etiquette: "Calculer, démontrer, programmer",
+        gradient: "from-violet-300 via-fuchsia-400 to-rose-400",
+        description: "Les maths du brevet évaluent surtout la capacité à choisir une méthode, détailler le raisonnement et vérifier la cohérence du résultat.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Plusieurs exercices indépendants : calcul, géométrie, statistiques, probabilités, fonctions, algorithmique.",
+              "La présentation compte : unités, étapes, phrase de conclusion et schéma lisible.",
+              "La calculatrice est utile, mais elle ne remplace pas le raisonnement écrit."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Commence par les questions rapides pour sécuriser des points et gagner en confiance.",
+              "Écris la formule avant de remplacer par les nombres : cela montre ta méthode même si le calcul est faux.",
+              "Contrôle l'ordre de grandeur : une longueur négative ou une probabilité supérieure à 1 signale une erreur."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Pythagore, Thalès, trigonométrie dans le triangle rectangle.",
+              "Pourcentages, proportionnalité, équations, fonctions linéaires et affines.",
+              "Statistiques, probabilités, volumes, conversions, programmes de calcul et Scratch."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Théorème de Pythagore",
+            niveau: "Indispensable",
+            enonce: "ABC est un triangle rectangle en A. AB = 6 cm et AC = 8 cm. Calcule BC.",
+            correction: [
+              "Dans le triangle rectangle ABC, BC est l'hypoténuse.",
+              "BC² = AB² + AC² = 6² + 8² = 36 + 64 = 100.",
+              "Donc BC = 10 cm."
+            ]
+          },
+          {
+            titre: "Pourcentage de remise",
+            niveau: "Calcul",
+            enonce: "Un sac coute 80 euros. Il bénéficie d'une remise de 15 %. Quel est le prix final ?",
+            correction: [
+              "15 % de 80 = 0,15 x 80 = 12 euros.",
+              "Prix final = 80 - 12 = 68 euros.",
+              "On peut aussi multiplier directement par 0,85."
+            ]
+          },
+          {
+            titre: "Fonction affine",
+            niveau: "Brevet",
+            enonce: "On donne f(x) = 2x - 3. Calcule f(4), puis trouve l'antécédent de 7.",
+            correction: [
+              "f(4) = 2 x 4 - 3 = 8 - 3 = 5.",
+              "Chercher l'antécédent de 7 revient à résoudre 2x - 3 = 7.",
+              "2x = 10, donc x = 5. L'antécédent de 7 est 5."
+            ]
+          }
+        ],
+        sujets: [
+          "Proportionnalité, pourcentages et échelles",
+          "Thalès, Pythagore et trigonométrie",
+          "Fonctions affines et lecture graphique",
+          "Statistiques et probabilités",
+          "Volumes, grandeurs composées et conversions",
+          "Algorithmique, Scratch et programmes de calcul"
+        ]
+      },
+      {
+        id: "histoire-geographie-emc",
+        nom: "Histoire-Géographie-EMC",
+        etiquette: "Repères, documents, citoyenneté",
+        gradient: "from-cyan-300 via-violet-400 to-rose-400",
+        description: "L'épreuve demande de mobiliser des repères, lire des documents et rédiger un développement construit précis.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Histoire et géographie : analyse de documents, repères, questions de connaissances.",
+              "Développement construit : réponse organisée en paragraphes avec exemples précis.",
+              "EMC : situation concrète, valeurs de la République, droits et devoirs du citoyen."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Pour un document, présente la nature, l'auteur, la date, le contexte et l'idée principale.",
+              "Dans un développement construit, utilise des connecteurs : d'abord, ensuite, enfin.",
+              "Ajoute au moins deux repères datés ou localisés pour rendre la copie plus solide."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "1914-1918, 1939-1945, 1944-1945, 1958, construction européenne, Guerre froide.",
+              "Aires urbaines, espaces productifs, territoires ultramarins, mondialisation.",
+              "Laïcité, liberté d'expression, égalité, défense nationale, institutions."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Repères historiques",
+            niveau: "Mémoire",
+            enonce: "Associe chaque date à son événement : 1914-1918, 1939-1945, 1958.",
+            correction: [
+              "1914-1918 : Première Guerre mondiale.",
+              "1939-1945 : Seconde Guerre mondiale.",
+              "1958 : naissance de la Ve République."
+            ]
+          },
+          {
+            titre: "Analyser un document",
+            niveau: "Document",
+            enonce: "Un texte de 1940 appelle les Français à continuer le combat. Quels éléments faut-il identifier avant de répondre ?",
+            correction: [
+              "Il faut identifier l'auteur, la date, le contexte de la défaite de 1940, le destinataire et le message principal.",
+              "On peut ensuite expliquer que le document s'inscrit dans la naissance de la Résistance."
+            ]
+          },
+          {
+            titre: "Développement construit",
+            niveau: "Rédaction",
+            enonce: "Propose un plan pour le sujet : « Montrez que la Guerre froide oppose deux modèles. »",
+            correction: [
+              "Paragraphe 1 : les États-Unis défendent un modèle libéral et capitaliste.",
+              "Paragraphe 2 : l'URSS défend un modèle communiste et autoritaire.",
+              "Paragraphe 3 : l'opposition se voit dans les crises, les alliances militaires, la propagande et la course aux armements."
+            ]
+          }
+        ],
+        sujets: [
+          "Civils et militaires pendant la Première Guerre mondiale",
+          "Régimes totalitaires et Seconde Guerre mondiale",
+          "La France défaite, occupée, résistante puis libérée",
+          "Guerre froide et monde bipolaire",
+          "Aires urbaines et espaces productifs en France",
+          "Laïcité, liberté, égalité et engagement citoyen"
+        ]
+      },
+      {
+        id: "physique-chimie",
+        nom: "Physique-Chimie",
+        etiquette: "Mesurer, modéliser, expliquer",
+        gradient: "from-sky-300 via-cyan-300 to-emerald-300",
+        description: "En sciences, la physique-chimie valorise les unités, les formules, les schémas et l'explication de phénomènes du quotidien.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "L'épreuve de sciences peut sélectionner deux disciplines parmi physique-chimie, SVT et technologie.",
+              "Les questions s'appuient souvent sur une situation : transport, énergie, santé, environnement.",
+              "Les réponses attendent calculs, unités, exploitation de tableaux, graphiques ou protocoles."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Écris les données avec leurs unités avant de calculer.",
+              "Convertis si nécessaire : km/h en m/s, g en kg, mL en L.",
+              "Conclue avec une phrase qui répond à la question scientifique."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Vitesse, énergie, puissance, tension, intensité, résistance.",
+              "Atomes, ions, transformations chimiques, pH, conservation de la masse.",
+              "Signaux lumineux et sonores, propagation, fréquence, sécurité."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Calcul de vitesse",
+            niveau: "Formule",
+            enonce: "Un élève parcourt 120 m en 15 s. Calcule sa vitesse moyenne en m/s.",
+            correction: [
+              "v = d / t.",
+              "v = 120 / 15 = 8 m/s.",
+              "Sa vitesse moyenne est donc de 8 m/s."
+            ]
+          },
+          {
+            titre: "Circuit électrique",
+            niveau: "Raisonnement",
+            enonce: "Dans un circuit en série, que devient l'intensité si on ajoute une lampe identique ?",
+            correction: [
+              "La résistance totale augmente.",
+              "Si la tension du générateur ne change pas, l'intensité diminue.",
+              "Les lampes brillent donc moins fortement."
+            ]
+          },
+          {
+            titre: "Transformation chimique",
+            niveau: "Expérience",
+            enonce: "Lorsqu'on mélange du vinaigre et du bicarbonate, un gaz se forme. Quel test peut montrer que ce gaz est du dioxyde de carbone ?",
+            correction: [
+              "On fait barboter le gaz dans de l'eau de chaux.",
+              "Si l'eau de chaux se trouble, le gaz est du dioxyde de carbone."
+            ]
+          }
+        ],
+        sujets: [
+          "Énergies et conversions dans un objet technique",
+          "Vitesse, mouvement et sécurité routière",
+          "Circuits électriques et loi d'Ohm simple",
+          "Transformations chimiques et tests d'identification",
+          "Signaux sonores ou lumineux",
+          "Masse volumique, pH et conservation de la masse"
+        ]
+      },
+      {
+        id: "svt",
+        nom: "SVT",
+        etiquette: "Vivant, planète, santé",
+        gradient: "from-emerald-300 via-cyan-300 to-violet-300",
+        description: "La SVT demande de relier des documents scientifiques à une explication claire sur le vivant, la santé ou la Terre.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Questions à partir de documents : graphiques, schémas, résultats d'expérience, cartes.",
+              "Les réponses doivent exploiter les données et ne pas seulement réciter le cours.",
+              "Une conclusion courte doit relier observation et notion scientifique."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Décris d'abord ce que tu vois : valeurs, différences, évolution, comparaison.",
+              "Interprète ensuite avec le vocabulaire du cours : chromosome, allèle, micro-organisme, aléa, risque.",
+              "Quand un graphique est donné, cite au moins une valeur chiffrée."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Génétique : ADN, chromosomes, caractères héréditaires, diversité.",
+              "Système immunitaire, vaccination, micro-organismes, hygiène de vie.",
+              "Risques naturels, activité interne de la Terre, biodiversité, reproduction."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Génétique",
+            niveau: "Vocabulaire",
+            enonce: "Explique pourquoi deux frères et soeurs peuvent se ressembler sans être identiques.",
+            correction: [
+              "Ils reçoivent chacun une moitié du patrimoine génétique de chaque parent.",
+              "La répartition des chromosomes et des allèles varie lors de la formation des cellules reproductrices.",
+              "Ils partagent donc des caractères familiaux mais possèdent une combinaison unique."
+            ]
+          },
+          {
+            titre: "Vaccination",
+            niveau: "Santé",
+            enonce: "Pourquoi un vaccin peut-il protéger contre une maladie sans provoquer la maladie grave ?",
+            correction: [
+              "Le vaccin présente au système immunitaire un agent atténué, inactivé ou un fragment identifiable.",
+              "Le corps fabrique une mémoire immunitaire.",
+              "Lors d'un vrai contact avec l'agent pathogène, la réponse est plus rapide et plus efficace."
+            ]
+          },
+          {
+            titre: "Risque naturel",
+            niveau: "Document",
+            enonce: "Une ville est construite près d'un volcan actif. Distingue aléa, enjeu et risque.",
+            correction: [
+              "L'aléa est la possibilité d'une éruption volcanique.",
+              "Les enjeux sont les habitants, bâtiments, routes, activités économiques exposés.",
+              "Le risque correspond à la rencontre entre l'aléa et les enjeux."
+            ]
+          }
+        ],
+        sujets: [
+          "Transmission de l'information génétique",
+          "Diversité des êtres vivants et évolution",
+          "Système immunitaire et vaccination",
+          "Reproduction humaine et comportement responsable",
+          "Nutrition, effort et besoins des organes",
+          "Risques sismiques, volcaniques et prévention"
+        ]
+      },
+      {
+        id: "technologie",
+        nom: "Technologie",
+        etiquette: "Objets, systèmes, algorithmes",
+        gradient: "from-fuchsia-300 via-violet-400 to-cyan-300",
+        description: "La technologie évalue la compréhension d'un objet technique : besoin, fonctions, énergie, information et programmation.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Les exercices portent souvent sur un objet connecté, un robot, un portail automatique ou un système de transport.",
+              "Il faut identifier capteurs, actionneurs, chaine d'énergie, chaine d'information et algorithme.",
+              "Les documents techniques sont essentiels : schémas, tableaux, blocs de programme, diagrammes."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Commence par formuler le besoin : à qui le système rend service et dans quel but ?",
+              "Repère les entrées, le traitement et les sorties avant de lire le programme.",
+              "Pour un algorithme, suis une valeur pas à pas comme si tu étais la machine."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Cahier des charges, fonctions de service, contraintes, cycle de vie.",
+              "Capteurs, actionneurs, microcontrôleur, transmission de l'information.",
+              "Algorithmique, conditions, boucles, variables, sécurité et impact environnemental."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Chaine d'information",
+            niveau: "Système",
+            enonce: "Dans un portail automatique, cite un capteur, une unité de traitement et un actionneur.",
+            correction: [
+              "Capteur possible : télécommande, cellule infrarouge ou détecteur de présence.",
+              "Unité de traitement : carte électronique ou microcontrôleur.",
+              "Actionneur : moteur qui ouvre ou ferme le portail."
+            ]
+          },
+          {
+            titre: "Algorithme",
+            niveau: "Logique",
+            enonce: "Un programme allume une lampe si luminosité < 200. Que se passe-t-il si le capteur mesure 150 ?",
+            correction: [
+              "La condition 150 < 200 est vraie.",
+              "Le programme exécute donc l'instruction prévue : la lampe s'allume."
+            ]
+          },
+          {
+            titre: "Cahier des charges",
+            niveau: "Analyse",
+            enonce: "Pour une gourde isotherme, propose deux fonctions de service et deux contraintes.",
+            correction: [
+              "Fonctions de service : contenir une boisson, conserver sa température, permettre le transport.",
+              "Contraintes : être étanche, légère, résistante, facile à nettoyer, fabriquée avec des matériaux compatibles avec l'alimentaire."
+            ]
+          }
+        ],
+        sujets: [
+          "Objet connecté et transmission de données",
+          "Robot ou portail automatique",
+          "Chaine d'énergie et chaine d'information",
+          "Algorithme avec condition et boucle",
+          "Cahier des charges et contraintes",
+          "Cycle de vie, matériaux et impact environnemental"
+        ]
+      },
+      {
+        id: "anglais",
+        nom: "Anglais",
+        etiquette: "Comprendre, écrire, s'exprimer",
+        gradient: "from-rose-300 via-fuchsia-400 to-violet-400",
+        description: "Même si l'anglais relève surtout du contrôle continu, il compte dans le socle et peut soutenir l'oral ou un projet interdisciplinaire.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Compréhension écrite ou orale : repérer le thème, les personnages, le lieu, le moment, l'opinion.",
+              "Expression écrite : message, email, récit court, avis argumenté avec connecteurs simples.",
+              "Expression orale : se présenter, décrire une image, parler d'une expérience ou d'un projet."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Avant de traduire, cherche les mots transparents, les noms propres et les répétitions.",
+              "Prépare des phrases modèles : I think that, In my opinion, First, Then, Finally.",
+              "Relis pour vérifier sujet, verbe, temps, pluriel et ponctuation."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Présent simple, présent en be + ing, prétérit, futur avec will ou be going to.",
+              "Questions, négation, comparatifs, superlatifs, modaux can, must, should.",
+              "Vocabulaire : identité, école, loisirs, environnement, médias, ville, voyages."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Présent simple ou be + ing",
+            niveau: "Grammaire",
+            enonce: "Complète : Usually, Tom (play) football on Saturdays, but today he (revise) for the exam.",
+            correction: [
+              "Usually, Tom plays football on Saturdays, but today he is revising for the exam.",
+              "Le présent simple exprime l'habitude. Le présent en be + ing exprime l'action en cours aujourd'hui."
+            ]
+          },
+          {
+            titre: "Donner son opinion",
+            niveau: "Expression",
+            enonce: "Écris deux phrases pour dire que les réseaux sociaux peuvent être utiles mais qu'il faut les utiliser avec prudence.",
+            correction: [
+              "Exemple : I think social networks can be useful because they help us communicate quickly.",
+              "However, we should use them carefully and protect our private information."
+            ]
+          },
+          {
+            titre: "Compréhension",
+            niveau: "Lecture",
+            enonce: "Dans un texte, tu lis : « Mia missed the bus, so she arrived late. » Pourquoi Mia est-elle arrivée en retard ?",
+            correction: [
+              "Mia est arrivée en retard parce qu'elle a raté le bus.",
+              "Le connecteur « so » indique la conséquence."
+            ]
+          }
+        ],
+        sujets: [
+          "Se présenter et parler de ses loisirs",
+          "Raconter une expérience passée",
+          "Décrire une image ou une affiche",
+          "Donner son avis sur les réseaux sociaux",
+          "École, métiers et orientation",
+          "Environnement, voyages et cultures anglophones"
+        ]
+      },
+      {
+        id: "oral",
+        nom: "Oral du brevet",
+        etiquette: "Projet, posture, argumentation",
+        gradient: "from-cyan-300 via-purple-400 to-pink-400",
+        description: "L'oral vérifie la capacité à présenter un projet, expliquer une démarche personnelle et répondre clairement aux questions du jury.",
+        guide: [
+          {
+            titre: "Format à connaitre",
+            points: [
+              "Présentation individuelle ou collective selon les consignes de l'établissement.",
+              "Le jury évalue la maitrise du sujet, l'organisation, l'expression orale et la capacité à échanger.",
+              "Le support visuel aide, mais la parole doit rester au centre."
+            ]
+          },
+          {
+            titre: "Méthode gagnante",
+            points: [
+              "Annonce un plan très simple : choix du sujet, démarche, connaissances, bilan personnel.",
+              "Prépare une introduction de 30 secondes et une conclusion qui explique ce que le projet t'a apporté.",
+              "Entraine-toi debout, à voix haute, avec un chronomètre et quelques questions possibles."
+            ]
+          },
+          {
+            titre: "Notions prioritaires",
+            points: [
+              "Parcours avenir, parcours citoyen, parcours d'éducation artistique et culturelle, projet EPI.",
+              "Vocabulaire précis : objectif, démarche, source, contrainte, compétence, bilan.",
+              "Posture : regarder le jury, parler assez lentement, articuler, respirer avant de répondre."
+            ]
+          }
+        ],
+        exercices: [
+          {
+            titre: "Introduction efficace",
+            niveau: "Oral",
+            enonce: "Rédige une introduction de 30 secondes pour présenter un stage d'observation.",
+            correction: [
+              "Exemple : « Je vais présenter mon stage d'observation réalisé dans une pharmacie. J'ai choisi ce lieu car je m'intéresse aux métiers de la santé. Je montrerai d'abord les activités observées, puis les compétences nécessaires, avant d'expliquer ce que ce stage a changé dans mon projet d'orientation. »"
+            ]
+          },
+          {
+            titre: "Question du jury",
+            niveau: "Réponse",
+            enonce: "Le jury demande : « Quelles difficultés as-tu rencontrées ? » Propose une réponse structurée.",
+            correction: [
+              "Réponse possible : « La principale difficulté a été de sélectionner les informations importantes, car mon sujet était large. Pour la résoudre, j'ai classé mes sources par thème et j'ai gardé seulement les exemples qui répondaient à ma problématique. »"
+            ]
+          },
+          {
+            titre: "Support visuel",
+            niveau: "Préparation",
+            enonce: "Donne trois règles pour réussir un diaporama d'oral.",
+            correction: [
+              "Une idée principale par diapositive.",
+              "Peu de texte, des mots-clés et des images utiles.",
+              "Une mise en page lisible avec des contrastes forts et une numérotation simple."
+            ]
+          }
+        ],
+        sujets: [
+          "Stage d'observation et projet d'orientation",
+          "Histoire des arts : une oeuvre étudiée en classe",
+          "Projet EPI scientifique, culturel ou citoyen",
+          "Parcours citoyen : engagement, mémoire, laïcité",
+          "Parcours avenir : découverte d'un métier",
+          "Projet autour du développement durable ou des médias"
+        ]
+      }
+    ];
+
+    const app = document.querySelector("#app");
+
+    const liste = (items) => `
+      <ul class="mt-4 space-y-3 text-sm leading-6 text-slate-300 sm:text-base">
+        ${items.map((item) => `
+          <li class="flex gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.8)]"></span>
+            <span>${item}</span>
+          </li>
+        `).join("")}
+      </ul>
+    `;
+
+    const details = ({ titre, resume, contenu, ouvert = false }) => `
+      <details ${ouvert ? "open" : ""} class="glass-card group rounded-3xl p-4 sm:p-6">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-5">
+          <span>
+            <span class="block text-lg font-bold text-white sm:text-xl">${titre}</span>
+            <span class="mt-1 block text-sm leading-6 text-slate-400">${resume}</span>
+          </span>
+          <span class="chevron mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cyan-300/25 bg-cyan-300/10 text-cyan-200">⌄</span>
+        </summary>
+        <div class="mt-6 border-t border-white/10 pt-6">
+          ${contenu}
+        </div>
+      </details>
+    `;
+
+    const renderGuide = (matiere) => `
+      <div class="grid gap-4 md:grid-cols-3">
+        ${matiere.guide.map((bloc) => `
+          <article class="mini-card rounded-3xl border border-white/10 bg-slate-950/45 p-5">
+            <h4 class="text-base font-bold text-white">${bloc.titre}</h4>
+            ${liste(bloc.points)}
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    const renderExercices = (matiere) => `
+      <div class="grid gap-4 lg:grid-cols-3">
+        ${matiere.exercices.map((exercice) => `
+          <article class="glass-card rounded-3xl p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <h4 class="max-w-[15rem] text-lg font-bold text-white">${exercice.titre}</h4>
+              <span class="rounded-full border border-violet-300/30 bg-violet-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-violet-200">${exercice.niveau}</span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-200">Énoncé</p>
+            <p class="mt-2 text-sm leading-6 text-slate-300">${exercice.enonce}</p>
+            <details class="mt-5 rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-white">
+                Voir la correction
+                <span class="chevron grid h-7 w-7 place-items-center rounded-full bg-rose-400/10 text-rose-200">⌄</span>
+              </summary>
+              <div class="mt-4 border-t border-white/10 pt-4">
+                ${liste(exercice.correction)}
+              </div>
+            </details>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    const renderSujets = (matiere) => `
+      <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        ${matiere.sujets.map((sujet, index) => `
+          <li class="mini-card rounded-2xl border border-white/10 bg-slate-950/45 p-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-rose-200">Sujet ${String(index + 1).padStart(2, "0")}</span>
+            <p class="mt-2 text-sm leading-6 text-slate-200">${sujet}</p>
+          </li>
+        `).join("")}
+      </ol>
+    `;
+
+    const renderMatiere = (matiere, index) => `
+      <section id="${matiere.id}" class="reveal scroll-mt-28">
+        <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-3xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.28em] text-cyan-200">${matiere.etiquette}</p>
+            <h2 class="mt-3 bg-gradient-to-r ${matiere.gradient} bg-clip-text text-3xl font-black tracking-tight text-transparent sm:text-5xl">${matiere.nom}</h2>
+            <p class="mt-4 text-base leading-8 text-slate-300">${matiere.description}</p>
+          </div>
+          <a href="#haut" class="hidden rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-300/50 hover:text-white md:inline-flex">Retour haut</a>
+        </div>
+        <div class="space-y-4">
+          ${details({
+            titre: "Guide de révision",
+            resume: "Format, méthode et notions à maitriser avant l'épreuve.",
+            contenu: renderGuide(matiere),
+            ouvert: index === 0
+          })}
+          ${details({
+            titre: "Exercices avec correction",
+            resume: "Entraine-toi, puis ouvre la correction pour vérifier la démarche.",
+            contenu: renderExercices(matiere),
+            ouvert: false
+          })}
+          ${details({
+            titre: "Sujets possibles",
+            resume: "Thèmes probables ou classiques à préparer pour gagner en sérénité.",
+            contenu: renderSujets(matiere),
+            ouvert: false
+          })}
+        </div>
+      </section>
+    `;
+
+    const renderMethode = () => `
+      <section id="methode" class="reveal scroll-mt-28">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-rose-200">Plan de révision</p>
+          <h2 class="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">Une méthode simple pour tenir jusqu'au brevet</h2>
+          <p class="mt-4 text-base leading-8 text-slate-300">Le but n'est pas de tout relire, mais de transformer les connaissances en automatismes utilisables le jour de l'examen.</p>
+        </div>
+        <div class="mt-8 grid gap-4 lg:grid-cols-3">
+          ${methode.map((etape, index) => details({
+            titre: `${String(index + 1).padStart(2, "0")} - ${etape.titre}`,
+            resume: etape.resume,
+            contenu: liste(etape.points),
+            ouvert: index === 0
+          })).join("")}
+        </div>
+      </section>
+    `;
+
+    const renderNav = () => `
+      <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/78 backdrop-blur-xl">
+        <div id="progression" class="h-0.5 origin-left scale-x-0 bg-gradient-to-r from-cyan-300 via-violet-400 to-rose-400"></div>
+        <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <a href="#haut" class="shrink-0 text-sm font-black uppercase tracking-[0.24em] text-white">${site.titre}</a>
+          <nav aria-label="Navigation principale" class="min-w-0 flex-1 overflow-x-auto">
+            <div class="flex w-max items-center gap-2 pl-2">
+              <a data-nav href="#methode" class="rounded-full border border-transparent px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-300/40 hover:text-white">Méthode</a>
+              ${matieres.map((matiere) => `
+                <a data-nav href="#${matiere.id}" class="rounded-full border border-transparent px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-300/40 hover:text-white">${matiere.nom}</a>
+              `).join("")}
+            </div>
+          </nav>
+        </div>
+      </header>
+    `;
+
+    const renderHero = () => `
+      <section id="haut" class="relative flex min-h-[86vh] items-center px-4 py-20 sm:px-6 lg:px-8">
+        <div class="aurora"></div>
+        <div class="mx-auto w-full max-w-7xl">
+          <div class="max-w-4xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200">${site.accroche}</p>
+            <h1 class="gradient-title mt-5 bg-gradient-to-r from-cyan-200 via-violet-300 to-rose-300 bg-clip-text text-6xl font-black tracking-tight text-transparent sm:text-7xl lg:text-8xl">${site.titre}</h1>
+            <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">${site.description}</p>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#methode" class="inline-flex items-center justify-center rounded-full bg-cyan-300 px-6 py-3 text-sm font-black uppercase tracking-[0.16em] text-slate-950 transition hover:-translate-y-1 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">${site.appelPrincipal}</a>
+              <a href="#francais" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-black uppercase tracking-[0.16em] text-white transition hover:-translate-y-1 hover:border-rose-300/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-200">${site.appelSecondaire}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const renderFooter = () => `
+      <footer class="px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl border-t border-white/10 pt-8 text-sm leading-6 text-slate-400">
+          <p>${site.pied}</p>
+        </div>
+      </footer>
+    `;
+
+    const renderApp = () => {
+      app.innerHTML = `
+        ${renderNav()}
+        <main>
+          ${renderHero()}
+          <div class="mx-auto flex max-w-7xl flex-col gap-16 px-4 pb-10 sm:px-6 sm:pb-16 lg:px-8">
+            ${renderMethode()}
+            ${matieres.map(renderMatiere).join("")}
+          </div>
+        </main>
+        ${renderFooter()}
+      `;
+    };
+
+    const activerAnimations = () => {
+      const elements = document.querySelectorAll(".reveal");
+      const observateur = new IntersectionObserver((entrees) => {
+        entrees.forEach((entree) => {
+          if (entree.isIntersecting) {
+            entree.target.classList.add("visible");
+            observateur.unobserve(entree.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach((element) => observateur.observe(element));
+    };
+
+    const activerNavigation = () => {
+      const liens = Array.from(document.querySelectorAll("[data-nav]"));
+      const sections = [document.querySelector("#methode"), ...matieres.map((matiere) => document.querySelector(`#${matiere.id}`))];
+
+      const definirActif = (id) => {
+        liens.forEach((lien) => {
+          lien.classList.toggle("active-link", lien.getAttribute("href") === `#${id}`);
+        });
+      };
+
+      const observateur = new IntersectionObserver((entrees) => {
+        entrees.forEach((entree) => {
+          if (entree.isIntersecting) {
+            definirActif(entree.target.id);
+          }
+        });
+      }, { rootMargin: "-38% 0px -52% 0px", threshold: 0.01 });
+
+      sections.filter(Boolean).forEach((section) => observateur.observe(section));
+    };
+
+    const activerRetourHaut = () => {
+      const bouton = document.querySelector("#retourHaut");
+      const progression = document.querySelector("#progression");
+
+      bouton.className = "fixed bottom-5 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border border-cyan-300/35 bg-slate-950/85 text-xl font-black text-cyan-100 shadow-[0_0_35px_rgba(34,211,238,0.22)] backdrop-blur transition hover:border-rose-300/70 hover:text-white sm:bottom-7 sm:right-7";
+      bouton.innerHTML = '<span aria-hidden="true">↑</span><span class="sr-only">Retour en haut</span>';
+      bouton.setAttribute("aria-label", "Retour en haut");
+
+      const majInterface = () => {
+        const hauteur = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = hauteur > 0 ? window.scrollY / hauteur : 0;
+        progression.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+        bouton.classList.toggle("visible", window.scrollY > 520);
+      };
+
+      bouton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      window.addEventListener("scroll", majInterface, { passive: true });
+      window.addEventListener("resize", majInterface);
+      majInterface();
+    };
+
+    renderApp();
+    activerAnimations();
+    activerNavigation();
+    activerRetourHaut();
+  </script>
+</body>
+</html>
